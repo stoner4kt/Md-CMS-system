@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acme Studio</title>
+  <meta name="description" content="A tiny, framework-free site CMS that renders Markdown schemas into a semantic, accessible, themeable website.">
+  <meta name="generator" content="markdown-site-cms">
+  <link rel="canonical" href="./">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="Acme Studio, home">
+        <img class="brand-mark" src="../assets/icons/logo.svg" alt="" width="28" height="28">
+        <span class="brand-name">Acme Studio</span>
+      </a>
+      <nav id="nav" class="site-nav" aria-label="Primary"></nav>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
+          <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" style="display:none">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div id="app" class="app">
+      <section class="loading" aria-busy="true" aria-label="Loading content">
+        <p>Reading schemas…</p>
+      </section>
+    </div>
+  </main>
+
+  <p id="routeStatus" class="visually-hidden" aria-live="polite"></p>
+
+  <footer id="footer" class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-text"></p>
+      <p class="footer-links"></p>
+      <p class="footer-meta"></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">
+      <h1>JavaScript is required</h1>
+      <p>This site renders its Markdown schemas in the browser. Enable JavaScript,
+      or read the source directly: <code>schemas/site.schema.md</code> and
+      <code>schemas/pages.schema.md</code>.</p>
+    </div>
+  </noscript>
+</body>
+</html>

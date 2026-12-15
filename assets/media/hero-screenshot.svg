@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-label="A browser window showing an Acme Studio page rendered from the Markdown schemas">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#3d2c17" flood-opacity="0.18"/>
+    </filter>
+    <style>
+      .bar { fill: #221d17; }
+      .dim { fill: #d4c9b4; }
+      .mute { fill: #c9bfae; }
+      .accent { fill: #c2410c; }
+      .teal { fill: #0f766e; }
+      .card { fill: #ffffff; stroke: #e5dcc8; }
+      .text { fill: #6f6759; }
+    </style>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Window -->
+    <rect x="12" y="12" width="696" height="436" rx="14" fill="#ffffff"/>
+    <!-- Title bar -->
+    <path d="M12 26a14 14 0 0 1 14-14h668a14 14 0 0 1 14 14v20H12V26z" fill="#f2ebdd"/>
+    <circle cx="38" cy="36" r="5" fill="#e07b5f"/>
+    <circle cx="58" cy="36" r="5" fill="#e8b23a"/>
+    <circle cx="78" cy="36" r="5" fill="#5fa98a"/>
+    <rect x="110" y="26" width="320" height="20" rx="10" fill="#ffffff" stroke="#e5dcc8"/>
+    <g>
+      <rect x="160" y="32" width="70" height="8" rx="4" class="mute"/>
+      <rect x="240" y="32" width="110" height="8" rx="4" class="mute"/>
+    </g>
+    <g>
+      <rect x="500" y="30" width="46" height="9" rx="4" class="dim"/>
+      <rect x="556" y="30" width="46" height="9" rx="4" class="dim"/>
+      <rect x="612" y="30" width="46" height="9" rx="4" class="dim"/>
+      <rect x="668" y="30" width="24" height="16" rx="8" class="accent"/>
+    </g>
+
+    <!-- Hero content -->
+    <rect x="48" y="104" width="104" height="12" rx="6" class="accent"/>
+    <rect x="48" y="130" width="350" height="28" rx="8" class="bar"/>
+    <rect x="48" y="166" width="270" height="28" rx="8" class="bar"/>
+    <rect x="48" y="212" width="400" height="11" rx="5" class="text"/>
+    <rect x="48" y="231" width="356" height="11" rx="5" class="text"/>
+    <rect x="48" y="250" width="376" height="11" rx="5" class="text"/>
+    <rect x="48" y="286" width="126" height="40" rx="10" class="accent"/>
+    <rect x="190" y="286" width="126" height="40" rx="10" class="card" stroke-width="1.5"/>
+
+    <!-- Card row -->
+    <g>
+      <rect x="48" y="356" width="186" height="80" rx="12" class="card"/>
+      <rect x="70" y="374" width="34" height="30" rx="8" class="accent"/>
+      <rect x="118" y="378" width="90" height="10" rx="5" class="bar"/>
+      <rect x="70" y="414" width="140" height="8" rx="4" class="text"/>
+    </g>
+    <g>
+      <rect x="248" y="356" width="186" height="80" rx="12" class="card"/>
+      <rect x="270" y="374" width="34" height="30" rx="8" class="teal"/>
+      <rect x="318" y="378" width="90" height="10" rx="5" class="bar"/>
+      <rect x="270" y="414" width="140" height="8" rx="4" class="text"/>
+    </g>
+    <g>
+      <rect x="448" y="356" width="186" height="80" rx="12" class="card"/>
+      <rect x="470" y="374" width="34" height="30" rx="8" class="dim"/>
+      <rect x="518" y="378" width="90" height="10" rx="5" class="bar"/>
+      <rect x="470" y="414" width="140" height="8" rx="4" class="text"/>
+    </g>
+  </g>
+</svg>
