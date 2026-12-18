@@ -1,268 +1,345 @@
-# Pages Schema
+# Pages Schema — TradePro
 
-> Every page in the site is defined here. A page is a `## Page:` section made
-> of `### Block:` sections; each block renders to semantic, accessible HTML at
-> runtime. Read the full reference in `README.md`, or the living guide on the
-> Guide page itself.
+> Single source of truth for the TradePro marketing site content. Each
+> `### Block:` maps to a renderer in `src/app.js`; `#### Item:` entries power
+> cards, plans, testimonials, questions, and select options. In-page section
+> anchors come from each block's `id` prop.
 
 ## Page: Home
 
 - route: home
 - default: true
-- title: Acme Studio
+- title: TradePro — Reviews & CRM for Trade Businesses
 - nav: Home
-- description: Acme Studio turns two Markdown schema files into a fast, themeable, accessible website. No frameworks, no build step.
+- description: Stop losing jobs to competitors with more reviews. TradePro automatically collects reviews after every job and catches every lead — built for plumbers, electricians, HVAC, roofers and landscapers.
 
 ### Block: hero
 
-- eyebrow: Markdown-driven static site CMS
-- heading: Ship a whole site from plain Markdown.
-- lede: No frameworks. No build step. No lock-in. Edit two Markdown files and Acme Studio renders a fast, accessible, themeable website in any modern browser.
-- image: ../assets/media/hero-screenshot.svg
-- image-alt: A browser window showing Acme Studio rendered from the schema
-- cta-label: Read the guide
-- cta-route: guide
-- secondary-label: Say hello
-- secondary-route: connect
+- id: top
+- eyebrow: Built for trade businesses in South Africa
+- heading: Your competitor has more reviews.<br>That's why they get the call.
+- lede: TradePro automatically collects reviews after every job and catches every lead — so you stop losing work to businesses that aren't better than you, just more visible.
+- cta-label: Get a free demo →
+- cta-action: demo
+- secondary-label: Calculate my ROI
+- secondary-href: #roi
+- aside-label: Your business · Google Search
+- aside-avatar: 🔧
+- aside-business: Pete's Plumbing
+- aside-trade: Plumber · Cape Town
+- aside-before: 7
+- aside-after: 54
+- aside-before-stars: 3
+- aside-after-stars: 5
+- aside-pill-prefix: ↑
+- aside-pill-count: 4
+- aside-pill-text: extra calls this month
 
-### Block: features
+#### Item: No long contracts
+- kind: trust
 
-- title: Built for the way you already work.
-- columns: 3
+#### Item: Set up in 15 minutes
+- kind: trust
 
-#### Item: Semantic HTML
+#### Item: Works on your existing website
+- kind: trust
 
-- icon: ../assets/icons/semantic.svg
-- text: Every block renders to clean, semantic markup — headings, lists, tables, and landmarks out of the box.
+#### Item: Sarah M.
+- kind: review
+- stars: 5
+- text: Pete was at my house within the hour. Sorted the burst pipe fast and didn't overcharge. Will definitely use again!
 
-#### Item: Zero dependencies
+#### Item: James K.
+- kind: review
+- stars: 5
+- text: Very professional. Received a follow-up message after the job which was a nice touch. Highly recommend.
 
-- icon: ../assets/icons/vanilla.svg
-- text: Pure HTML, CSS, and ES modules. No npm, no bundler, nothing to install, audit, or upgrade.
+### Block: problem
 
-#### Item: Portable by design
+- label: The real problem
+- heading: Good work isn't enough<br>if nobody can find it
+- lede: Most trade businesses are invisible online — not because of bad work, but because they have no system for capturing proof of that work.
 
-- icon: ../assets/icons/workflow.svg
-- text: Strict relative paths mean the same folder runs on GitHub Pages, Netlify, Cloudflare Pages, or a USB stick.
+#### Item: You're losing calls without knowing it
+- icon: 📉
+- text: 93% of people check reviews before hiring a tradesperson. With fewer than 15 reviews, you're not even in the running when someone Googles your trade.
+
+#### Item: Leads fall through when you're on a job
+- icon: 📵
+- text: A new enquiry comes in while you're on the roof. You mean to call back. Then it slips. That's often a R8,000–R20,000 job you never knew you lost.
+
+#### Item: You rely on word of mouth alone
+- icon: 🔄
+- text: Word of mouth is great but it doesn't scale and you can't turn it on. Reviews are word of mouth that works 24/7 on Google while you sleep.
 
 ### Block: steps
 
-- title: From schema to site in three steps.
-
-#### Item: Describe
-
-- text: Edit `schemas/site.schema.md` for theme, metadata, and navigation. Add or edit pages in `schemas/pages.schema.md`.
-
-#### Item: Refresh
-
-- text: Save and reload. The parser reads the Markdown and rebuilds the page instantly. There is no generate step and no cache to bust.
-
-#### Item: Deploy
-
-- text: Serve the folder anywhere static files are served. Drop it on GitHub Pages in about a minute.
-
-### Block: quote
-
-- text: We replaced a five-package stack with two Markdown files and walked away from the toolchain entirely.
-- attribution: A featured user, Acme Newsletter
-
-### Block: cta
-
-- title: Ready to write your site?
-- text: Open the guide to learn the schema syntax, or copy the repository and make it yours.
-- button-label: Start with the guide
-- button-route: guide
-
-## Page: Guide
-
-- route: guide
-- title: Schema Guide
-- nav: Guide
-- description: A complete, interactive reference for the Acme Studio Markdown schema language — every page, block, and Markdown feature.
-
-### Block: hero
-
-- eyebrow: Reference
-- heading: The schema language, explained.
-- lede: Everything Acme Studio understands, demonstrated with the very Markdown that produced this page.
-
-### Block: content
-
-- title: Anatomy of a schema
-
-Every site is driven by two Markdown files in `schemas/`:
-
-| File | Purpose |
-| --- | --- |
-| `site.schema.md` | Metadata, theme tokens, navigation, footer |
-| `pages.schema.md` | The pages themselves and every content block |
-
-Both files are plain Markdown. Settings are written as `- key: value` lines
-grouped under headings. A quick example that sets the site title and one nav
-item:
-
-```markdown
-## Metadata
-
-- title: Acme Studio
-
-## Navigation
-
-- [Home](.) — The front page
-```
-
-The page you are reading is generated from `pages.schema.md`. Keep reading to
-see exactly what produced each section.
-
-## Pages
-
-Each page is a `## Page:` section that carries a few optional settings:
-
-- `route` — the URL fragment for this page, for example `guide`
-- `nav` — the label shown in the site header (omit for hidden pages)
-- `title` — the page heading and document title
-- `default: true` — the page shown when someone visits the bare URL
-- `description` — used for the meta description
-
-Pages hold content as blocks. Each block is a `### Block:` section: a few
-`- key: value` settings, then (for content blocks) the Markdown body itself.
-
-> **Tip:** keep prose in `content` blocks. They support headings, lists,
-> tables, fenced code, blockquotes, images, and links.
-
-### Block: content
-
-- title: Markdown you already know
-
-Because block bodies are Markdown, every CommonMark staple works:
-
-### A third-level heading
-
-- Bulleted lists
-- With **bold**, *emphasis*, and `inline code`
-- [Links to other pages](./) and [external links](https://example.com)
-
-1. Ordered lists nest too
-   - Just like this one
-2. And keep their numbering clean
-
-> Blockquotes make room for a note or a warning, exactly like everywhere else
-> you have ever written Markdown.
-
-```js
-export function hello(name) {
-  return `Hello, ${name}!`;
-}
-```
-
-Fenced code blocks keep their language label and get styled accordingly.
-
-Pipe tables align themselves from the separator row:
-
-| Token | Where it lives | Notes |
-| :--- | :--- | ---: |
-| `--color-accent` | Site theme | Apply anywhere |
-| `## Page:` | Pages file | Starts a page |
-| `### Block:` | Pages file | Starts a block |
-
-### Block: columns
-
-- title: Structured layouts
-- columns: 2
-
-#### Item: Markdown on the left
-
-- icon: ../assets/icons/palette.svg
-- text: Text, images, and inline formats in a single column render naturally inside the grid.
-
-#### Item: Structured blocks on the right
-
-- icon: ../assets/icons/rocket.svg
-- text: Features, steps, quotes, and calls to action give every page a rhythm of its own.
-
-## Page: About
-
-- route: about
-- title: About
-- nav: About
-- description: How Acme Studio is built, what it keeps, and who maintains it.
-
-### Block: hero
-
-- eyebrow: About
-- heading: Minimal by default. Open by design.
-- lede: Acme Studio is a small, opinionated answer to over-engineered publishing: two Markdown files describe the whole site, and a few kilobytes of vanilla JavaScript render it.
-
-### Block: content
-
-- title: What it keeps
-
-Acme Studio has **five moving parts** and not one more:
-
-1. A folder of Markdown schemas — the only thing an editor ever touches
-2. A static host — GitHub Pages, Netlify, or Cloudflare Pages
-3. An HTML shell with semantic landmarks
-4. CSS custom properties that re-theme the site in one place
-5. Two ES modules that parse and render
-
-There is no database, no server process, no cache-busting manifest, and no
-package manager anywhere in the loop. The whole site is a folder; deploy it
-anywhere you can publish files.
-
-### Block: team
-
-- title: Maintained by people, not pipelines.
-
-#### Item: Ada Lin
-
-- role: Editor-in-Chief
-- text: Writes the schemas and keeps the documentation honest.
-
-#### Item: Sam Rivera
-
-- role: Core Engineer
-- text: Owns the parser and the render pipeline.
-
-#### Item: Maya Okafor
-
-- role: Design Systems
-- text: Turns a handful of theme tokens into something people love.
-
-## Page: Connect
-
-- route: connect
-- title: Connect
-- nav: Connect
-- description: Reach the Acme Studio team — issues, ideas, and questions.
-
-### Block: hero
-
-- eyebrow: Connect
-- heading: Say hello.
-- lede: Questions, feature ideas, or a demo for your team — the fastest way in is to open an issue or start a discussion.
-
-### Block: cta
-
-- title: Open an issue
-- text: Bug reports and feature requests both live on GitHub and get a quick reply.
-- button-label: Go to the repository
-- button-href: https://github.com
-
-### Block: features
-
-- title: Pick a channel
-- columns: 2
-
-#### Item: GitHub Issues
-
-- icon: ../assets/icons/terminal.svg
-- text: For bugs, feature ideas, and most questions. We reply within a day or two.
-- link-label: Open the issue tracker
-- link-href: https://github.com
-
-#### Item: Community discussion
-
-- icon: ../assets/icons/rocket.svg
-- text: Long-form threads and show-and-tell for sites built on the schema.
-- link-label: Join the discussion
-- link-href: https://github.com
+- id: how
+- label: How it works
+- heading: Three steps. Runs itself.
+- lede: You do the job. TradePro handles the rest.
+
+#### Item: Finish the job
+- text: Complete the work as you normally would. TradePro is watching your job pipeline for completed work.
+
+#### Item: Review request sent automatically
+- text: Within 30 minutes of job completion, your customer gets a branded email with a single tap to leave a Google review.
+
+#### Item: New leads come to you
+- text: More reviews mean higher placement in local Google searches. New customers find you, not your competitor.
+
+### Block: roi-calculator
+
+- id: roi
+- label: ROI Calculator
+- heading: See what it's worth<br>for your business
+- lede: Plug in your numbers. Most businesses see 10–30× return in their first 90 days.
+- job-value: 8000
+- job-value-min: 2000
+- job-value-max: 50000
+- job-value-step: 500
+- jobs: 12
+- jobs-min: 3
+- jobs-max: 60
+- jobs-step: 1
+- reviews: 8
+- reviews-min: 0
+- reviews-max: 100
+- reviews-step: 1
+- disclaimer: Based on BrightLocal research (28% uplift from 50+ reviews) and industry average of 20% lead loss without a pipeline system.
+
+#### Item: Reviews System (R450/mo)
+- value: 450
+- modules: reviews
+
+#### Item: TradePro CRM (R550/mo)
+- value: 550
+- modules: crm
+
+#### Item: TradePro Complete (R850/mo)
+- value: 850
+- modules: reviews,crm
+- default: true
+
+### Block: feature-tabs
+
+- id: features
+- label: What's included
+- heading: Everything your business needs<br>to grow on autopilot
+
+#### Item: Reviews System
+- kind: tab
+- key: reviews
+- mockup: reviews
+
+#### Item: Automated review requests
+- tab: reviews
+- text: Sends a branded email to your customer within 30 minutes of marking a job complete. No manual follow-up needed.
+
+#### Item: Embeddable website widget
+- tab: reviews
+- text: A single line of code adds your reviews to your website. Works on any existing site — Wix, WordPress, custom HTML.
+
+#### Item: Branded dashboard
+- tab: reviews
+- text: Your logo, your colours. Clients see your brand, not ours. White-label ready for agencies.
+
+#### Item: Photo storage & export
+- tab: reviews
+- text: Customers can add job photos to reviews. You can export all review data at any time.
+
+#### Item: TradePro CRM
+- kind: tab
+- key: crm
+- mockup: crm
+
+#### Item: Lead pipeline
+- tab: crm
+- text: Every enquiry captured — from your website, phone, or WhatsApp — in one visual pipeline with status tracking.
+
+#### Item: One-click conversion
+- tab: crm
+- text: Turn a won lead into a client and project with a single click. No re-entering data, no spreadsheets.
+
+#### Item: Automatic welcome email
+- tab: crm
+- text: The moment a new lead comes in, they receive a professional branded email confirming you'll be in touch. Instantly builds trust.
+
+#### Item: KPI dashboard
+- tab: crm
+- text: See your leads, active jobs, completed projects, and revenue all in one screen. Know your business at a glance.
+
+#### Item: Combined
+- kind: tab
+- key: combined
+- mockup: combined
+
+#### Item: The complete customer loop
+- tab: combined
+- text: Lead captured → welcome email sent → job tracked → completed → review request fired automatically. The whole cycle, automated.
+
+#### Item: Unified dashboard
+- tab: combined
+- text: See your leads, jobs, review count, and revenue in one place. No switching between tools.
+
+#### Item: Reviews feed the next lead
+- tab: combined
+- text: More reviews → higher Google ranking → more inbound calls → more jobs → more reviews. A growth flywheel you build once and it runs forever.
+
+#### Item: Priority support + quarterly call
+- tab: combined
+- text: You get direct access to us when you need it, plus a quarterly strategy call to review your numbers and improve your setup.
+
+### Block: pricing
+
+- id: pricing
+- label: Pricing
+- heading: Straightforward pricing.<br>No hidden fees.
+- lede: All plans include a once-off setup and onboarding by our team.
+- note: Annual plan available: pay 11 months, get 12. All prices exclude VAT.
+
+#### Item: Reviews System
+- price: R450
+- period: /month
+- setup: + R2,500 once-off setup
+- cta-label: Get started
+- cta-action: demo
+- cta-style: outline
+
+- Automated review request emails
+- Embeddable website widget
+- Branded dashboard
+- Photo storage (Cloudinary)
+- Monthly performance report
+- ~~Lead pipeline~~
+- ~~CRM dashboard~~
+
+#### Item: TradePro CRM
+- price: R550
+- period: /month
+- setup: + R2,500 once-off setup
+- featured: true
+- badge: Most popular
+- cta-label: Get started
+- cta-action: demo
+- cta-style: primary
+
+- Lead pipeline dashboard
+- One-click lead conversion
+- Automatic welcome emails
+- Client management
+- KPI performance cards
+- Email history & tracking
+- ~~Review widget & automation~~
+
+#### Item: TradePro Complete
+- price: R850
+- period: /month
+- setup: + R3,500 once-off setup
+- cta-label: Get started
+- cta-action: demo
+- cta-style: outline
+
+- Everything in both products
+- Unified analytics dashboard
+- Full customer loop automation
+- Priority support
+- Quarterly strategy call
+- White-label option
+- Your data, always exportable
+
+### Block: testimonials
+
+- label: From the trades
+- heading: What business owners say
+
+#### Item: Andile M.
+- quote: "I was sceptical but within 6 weeks we went from 9 reviews to 41. My phone is noticeably busier and I've had three people specifically say they called because of my Google reviews."
+- role: Plumber · Johannesburg
+- avatar: 🔧
+
+#### Item: Werner S.
+- quote: "The CRM part changed how I work. I used to lose at least 2–3 leads a month just from forgetting to call back when I was busy. Now that doesn't happen — they get an email instantly and I get a reminder."
+- role: Electrician · Cape Town
+- avatar: ⚡
+
+#### Item: Brad L.
+- quote: "I pay R850 a month and I'm pretty confident it's brought in at least 5 extra jobs in the first 3 months. At my rates that's over R60k. The maths is embarrassingly obvious in hindsight."
+- role: Roofer · Pretoria
+- avatar: 🏠
+
+### Block: faq
+
+- label: Questions
+- heading: Common questions
+
+#### Item: Does this work with my existing website?
+- text: Yes. The review widget is a single line of code that works on any website — Wix, WordPress, custom HTML, or whatever your site is built on. We handle the installation for you as part of the setup.
+
+#### Item: Do I need to change how I run my business?
+- text: Not at all. You keep working exactly as you do now. The only change is that you mark jobs as complete in TradePro, and everything else happens automatically — the review request, the follow-up, the CRM update.
+
+#### Item: How quickly will I see results?
+- text: Most businesses see their first new review within the first week. Significant increases in inbound calls typically show up by the 6–8 week mark as Google's algorithm picks up on your improved review velocity and recency.
+
+#### Item: Is there a long-term contract?
+- text: No lock-in contracts. You pay month to month and can cancel with 30 days' notice. We also offer an annual plan (11 months for the price of 12) if you want to save on the monthly rate.
+
+#### Item: Who owns my data?
+- text: You do. All your customer data, leads, and review data are stored in your own Supabase database and are fully exportable at any time. We never sell or share your data.
+
+#### Item: I'm not very tech-savvy. Will I be able to use this?
+- text: Yes — this is built for trade business owners, not tech people. The setup is done entirely by our team. Your day-to-day interaction is just marking jobs as complete on a simple dashboard. If you can use WhatsApp, you can use TradePro.
+
+### Block: cta-demo
+
+- heading: Stop handing jobs to<br>your competitors
+- text: Book a free 15-minute demo. We'll show you exactly what TradePro would do for your specific business — with real numbers.
+- button-label: Book demo →
+- name-placeholder: Your name
+- phone-placeholder: Your number
+- note: No sales pressure. 15 minutes. We'll run your ROI numbers live.
+- modal-title: Book a free demo
+- modal-text: 15 minutes. We'll calculate your ROI live and show you the system on your own business numbers.
+- modal-name-label: Your name
+- modal-name-placeholder: Pete Joubert
+- modal-phone-label: Business phone / WhatsApp
+- modal-phone-placeholder: 071 234 5678
+- modal-trade-label: Your trade
+- modal-product-label: Which product interests you?
+- modal-button-label: Send my details →
+- modal-success-title: We'll be in touch within the hour
+- modal-success-text: Check your WhatsApp. We'll confirm a time that works for you.
+
+#### Item: Plumber
+- kind: trade
+
+#### Item: Electrician
+- kind: trade
+
+#### Item: HVAC / Air conditioning
+- kind: trade
+
+#### Item: Roofer
+- kind: trade
+
+#### Item: Landscaper
+- kind: trade
+
+#### Item: General contractor
+- kind: trade
+
+#### Item: Other
+- kind: trade
+
+#### Item: TradePro Complete (Reviews + CRM)
+- kind: product
+
+#### Item: Reviews System only
+- kind: product
+
+#### Item: CRM only
+- kind: product
+
+#### Item: Not sure yet
+- kind: product

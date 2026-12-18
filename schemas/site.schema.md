@@ -1,79 +1,69 @@
-# Site Schema
+# Site Schema — TradePro
 
-> The single source of truth for **site-wide settings**. Metadata, theme
-> tokens, navigation, and the footer all live here and are read at runtime by
-> `src/parser.js` and applied by `src/app.js`. Edit any value and reload —
-> there is no build step.
+> Single source of truth for the TradePro marketing site: metadata, theme
+> tokens, navigation, and footer. The Markdown is read at runtime by
+> `src/parser.js` and applied by `src/app.js` — no build step.
 
 ## Metadata
 
-- title: Acme Studio
-- tagline: A Markdown-driven, framework-free CMS
-- description: A tiny static site CMS that renders plain Markdown schemas into a semantic, accessible, themeable website. No frameworks. No build step. No lock-in.
-- author: Acme Studio Team
+- title: TradePro — Reviews & CRM for Trade Businesses
+- tagline: Reviews & CRM for trade businesses
+- description: Stop losing jobs to competitors with more reviews. TradePro automatically collects reviews after every job and catches every lead — built for plumbers, electricians, HVAC, roofers and landscapers.
+- author: TradePro by Conextsol
 - language: en
-- generator: markdown-site-cms
+- brand: TradePro
+- brand-accent: Pro
 
 ## Theme
 
-Theme tokens are native CSS custom properties. They are applied to `:root`
-automatically, so this table is the only place you ever edit colours, type,
-spacing, and elevation.
+TradePro runs a single dark theme; its tokens are native CSS custom
+properties applied to `:root`. Change a value here to re-skin the whole site.
 
-- --color-bg: #faf6ef
-- --color-surface: #ffffff
-- --color-surface-2: #f2ebdd
-- --color-text: #221d17
-- --color-muted: #6f6759
-- --color-accent: #c2410c
-- --color-accent-2: #0f766e
-- --color-border: #e5dcc8
-- --color-nav-bg: #241f19
-- --color-nav-text: #f2ebdd
-- --color-nav-muted: #b8ac96
-- --color-code-bg: #1d1912
-- --color-code-text: #f6f0e6
-- --font-heading: Georgia, 'Times New Roman', serif
-- --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif
+- --color-bg: #0D1117
+- --color-surface: #161B24
+- --color-surface-2: #1E2533
+- --color-border: #252D3D
+- --color-text: #F0F2F7
+- --color-muted: #7B87A0
+- --color-accent: #FF5500
+- --color-accent-2: #22C55E
+- --color-accent-soft: rgba(255,85,0,.12)
+- --color-accent-2-soft: rgba(34,197,94,.12)
+- --color-danger: #EF4444
+- --color-info: #60A5FA
+- --color-nav-bg: rgba(13,17,23,.95)
+- --color-nav-text: #F0F2F7
+- --color-nav-muted: #7B87A0
+- --color-code-bg: #161B24
+- --color-code-text: #F0F2F7
+- --font-heading: 'Syne', system-ui, sans-serif
+- --font-body: 'Inter', system-ui, sans-serif
 - --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace
-- --space-page: clamp(1.25rem, 4vw, 3rem)
+- --space-page: 1.5rem
 - --radius: 10px
-- --shadow: 0 14px 40px rgb(0 0 0 / 6%)
-
-## Theme: dark
-
-Applied to `[data-theme="dark"]`. The same keys, tuned for low-light reading.
-The toggle in the header persists your preference and falls back to the
-operating system setting.
-
-- --color-bg: #161310
-- --color-surface: #201c16
-- --color-surface-2: #2a251d
-- --color-text: #f2ebdd
-- --color-muted: #a89e8b
-- --color-accent: #f97316
-- --color-accent-2: #2dd4bf
-- --color-border: #3a3328
-- --color-nav-bg: #0f0d0a
-- --color-nav-text: #f2ebdd
-- --color-nav-muted: #9a8f7c
-- --color-code-bg: #0f0d0a
-- --color-code-text: #f2ebdd
-- --shadow: 0 14px 40px rgb(0 0 0 / 45%)
+- --max-width: 1080px
+- --shadow: 0 20px 50px rgb(0 0 0 / 35%)
 
 ## Navigation
 
-Each entry is a link label, the route of a page defined in
-`schemas/pages.schema.md`, and an optional description used for the link's
-title attribute.
+In-page anchors (#how, #roi, #pricing) scroll to the matching block inside
+`schemas/pages.schema.md`.
 
-- [Home](.) — The front page, straight to the point.
-- [Guide](guide) — Every block in the schema language, documented and demonstrated.
-- [About](about) — How Acme Studio works and who builds it.
-- [Connect](connect) — Get in touch with the team.
+- [How it works](#how) — Three steps. Runs itself.
+- [ROI Calculator](#roi) — See what TradePro is worth for your business
+- [Pricing](#pricing) — Straightforward pricing, no hidden fees
+
+## Navigation CTA
+
+- label: Get a Demo
+- action: demo
 
 ## Footer
 
-- text: Built by hand with Markdown schemas, CSS custom properties, and vanilla JavaScript.
-- link-label: View the source on GitHub
-- link-href: https://github.com
+- text: © 2026 TradePro by [Conextsol](https://conextsol.com). All rights reserved.
+
+## Footer Links
+
+- [Privacy](#)
+- [Terms](#)
+- [Contact](mailto:hello@conextsol.com)

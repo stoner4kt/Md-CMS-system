@@ -1,17 +1,18 @@
 /**
  * parser.js — a lightweight, dependency-free Markdown parser plus readers for
- * the Acme Studio schema files.
+ * the TradePro (Md-CMS) schema files.
  *
  * The module exposes:
  *   renderMarkdown(md)        -> HTML string for arbitrary Markdown prose
  *   renderInline(text)        -> HTML string for a single inline span
- *   parseSiteSchema(md)       -> { metadata, theme, darkTheme, navigation, footer }
+ *   parseSiteSchema(md)       -> { metadata, theme, darkTheme, navigation, navCta, footer, footerLinks }
  *   parsePagesSchema(md)      -> [ page, ... ]
  *
  * It implements a pragmatic CommonMark-flavoured subset:
  *   ATX headings, fenced code blocks, blockquotes, bullet/ordered (nested)
  *   lists, pipe tables, thematic breaks, paragraphs, and inline emphasis,
- *   strong, strikethrough, code spans, links, images, autolinks and escapes.
+ *   strong, strikethrough, code spans, links, images, autolinks, `<br>` and
+ *   backslash escapes.
  */
 
 /* ------------------------------------------------------------------ */
@@ -111,6 +112,13 @@ function tokenizeInline(src) {
     }
 
     if (ch === '<') {
+      const br = /^<br\s*\/?>/i.exec(src.slice(i));
+      if (br) {
+        flush();
+        nodes.push({ t: 'br' });
+        i += br[0].length;
+        continue;
+      }
       const autoUrl = AUTO_URL_RE.exec(src.slice(i));
       if (autoUrl) {
         flush();
@@ -231,6 +239,9 @@ function nodesToHtml(nodes) {
         break;
       case 'delim':
         out += esc(nd.ch.repeat(nd.count));
+        break;
+      case 'br':
+        out += '<br>';
         break;
       case 'link': {
         const href = safeUrl(nd.href);
@@ -593,7 +604,9 @@ export function parseSiteSchema(md) {
     theme: {},
     darkTheme: {},
     navigation: [],
+    navCta: {},
     footer: {},
+    footerLinks: [],
   };
   let section = '';
   let inFence = false;
@@ -623,6 +636,17 @@ export function parseSiteSchema(md) {
       }
     }
 
+    if (section === 'footer links') {
+      const link = NAV_RE.exec(line);
+      if (link) {
+        state.footerLinks.push({
+          label: link[1].trim(),
+          href: (link[2] || '').trim(),
+        });
+        continue;
+      }
+    }
+
     const prop = PROP_RE.exec(line);
     if (prop && section) {
       const key = prop[1];
@@ -632,8 +656,10 @@ export function parseSiteSchema(md) {
         else state.theme[key] = value;
       } else if (/^metadata/.test(section)) {
         state.metadata[key] = value;
-      } else if (/^footer/.test(section)) {
+      } else if (section === 'footer') {
         state.footer[key] = value;
+      } else if (section === 'navigation cta') {
+        state.navCta[key] = value;
       }
     }
   }
